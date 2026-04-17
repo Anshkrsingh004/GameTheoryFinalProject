@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Bank Run Simulator — A Game Theory based interactive financial game modelling the Diamond-Dybvig bank run scenario with Nash Equilibrium analysis." />
+  <title>Bank Run Simulator — Game Theory Project</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <!-- ── Animated Background Particles ── -->
+  <div class="bg-particles" aria-hidden="true">
+    <div class="particle p1"></div>
+    <div class="particle p2"></div>
+    <div class="particle p3"></div>
+    <div class="particle p4"></div>
+    <div class="particle p5"></div>
+    <div class="particle p6"></div>
+  </div>
+
+  <!-- ── Header ── -->
+  <header class="app-header" id="app-header">
+    <div class="header-inner">
+      <div class="logo-group">
+        <span class="logo-icon">🏦</span>
+        <div>
+          <h1 class="logo-title">Bank Run Simulator</h1>
+          <p class="logo-subtitle">Diamond–Dybvig Game Theory Model</p>
+        </div>
+      </div>
+      <div class="round-badge" id="round-badge">Round: 0</div>
+    </div>
+  </header>
+
+  <main class="main-content">
+
+    <!-- ── Theory Section ── -->
+    <section class="theory-section glass-card" id="theory-section">
+      <h2 class="section-title">📖 Game Theory Background</h2>
+      <div class="theory-grid">
+        <div class="theory-card">
+          <h3>🎯 Players</h3>
+          <p><strong>Player A</strong> (Depositor 1) and <strong>Player B</strong> (Depositor 2) — two rational individuals who have deposited money in a bank.</p>
+        </div>
+        <div class="theory-card">
+          <h3>🔀 Strategies</h3>
+          <p><strong>Stay (S)</strong> — Trust the bank and keep money deposited.<br/>
+             <strong>Withdraw (W)</strong> — Panic and withdraw deposit immediately.</p>
+        </div>
+        <div class="theory-card">
+          <h3>⚖️ Nash Equilibria</h3>
+          <p>Two equilibria exist: <strong>(Stay, Stay)</strong> — cooperative trust, and <strong>(Withdraw, Withdraw)</strong> — panic-driven bank run. Neither player benefits from unilaterally changing their strategy.</p>
+        </div>
+        <div class="theory-card">
+          <h3>🌍 Real-World Relevance</h3>
+          <p>This model explains events like the <strong>2008 financial crisis</strong>, <strong>SVB collapse (2023)</strong>, and the classic <strong>Great Depression</strong> bank runs. Trust is fragile — once broken, everyone runs.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Payoff Matrix ── -->
+    <section class="matrix-section glass-card" id="matrix-section">
+      <h2 class="section-title">📊 Payoff Matrix</h2>
+      <p class="matrix-description">Each cell shows <span class="highlight-a">(Player A Payoff</span>, <span class="highlight-b">Player B Payoff)</span>. Cells with ⭐ are Nash Equilibria.</p>
+      <div class="matrix-wrapper">
+        <table class="payoff-matrix" id="payoff-matrix">
+          <thead>
+            <tr>
+              <th class="corner-cell">A ╲ B</th>
+              <th class="strategy-header header-b">🟢 Stay (S)</th>
+              <th class="strategy-header header-b">🔴 Withdraw (W)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th class="strategy-header header-a">🟢 Stay (S)</th>
+              <td class="cell nash-cell" id="cell-SS" data-a="S" data-b="S">
+                <div class="cell-payoffs">
+                  <span class="payoff-a">60</span>, <span class="payoff-b">60</span>
+                </div>
+                <span class="nash-badge">⭐ Nash</span>
+              </td>
+              <td class="cell" id="cell-SW" data-a="S" data-b="W">
+                <div class="cell-payoffs">
+                  <span class="payoff-a">10</span>, <span class="payoff-b">50</span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <th class="strategy-header header-a">🔴 Withdraw (W)</th>
+              <td class="cell" id="cell-WS" data-a="W" data-b="S">
+                <div class="cell-payoffs">
+                  <span class="payoff-a">50</span>, <span class="payoff-b">10</span>
+                </div>
+              </td>
+              <td class="cell nash-cell" id="cell-WW" data-a="W" data-b="W">
+                <div class="cell-payoffs">
+                  <span class="payoff-a">25</span>, <span class="payoff-b">25</span>
+                </div>
+                <span class="nash-badge">⭐ Nash</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Intuition Breakdown -->
+      <div class="intuition-grid">
+        <div class="intuition-card green">
+          <strong>(S, S) → 60, 60</strong>
+          <p>Both trust. Bank invests long-term, yields mature, everyone earns interest.</p>
+        </div>
+        <div class="intuition-card yellow">
+          <strong>(S, W) → 10, 50</strong>
+          <p>A trusts, B withdraws. Bank is stressed — B gets deposit, A is left with scraps.</p>
+        </div>
+        <div class="intuition-card yellow">
+          <strong>(W, S) → 50, 10</strong>
+          <p>A withdraws, B trusts. A secures deposit. B suffers under bank instability.</p>
+        </div>
+        <div class="intuition-card red">
+          <strong>(W, W) → 25, 25</strong>
+          <p>Both panic and withdraw! Bank liquidates assets at a loss. Classic bank run.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Game Controls ── -->
+    <section class="game-section glass-card" id="game-section">
+      <h2 class="section-title">🎮 Play the Game</h2>
+
+      <div class="players-grid">
+        <!-- Player A -->
+        <div class="player-panel" id="player-a-panel">
+          <div class="player-header">
+            <span class="player-avatar">🅰️</span>
+            <h3>Player A <span class="player-role">(Depositor 1)</span></h3>
+          </div>
+          <p class="player-instruction">Choose your strategy:</p>
+          <div class="strategy-buttons">
+            <button class="btn btn-stay" id="btn-a-stay" onclick="selectChoice('A', 'S')">
+              <span class="btn-icon">🟢</span>
+              <span class="btn-label">Stay</span>
+              <span class="btn-desc">Trust the bank</span>
+            </button>
+            <button class="btn btn-withdraw" id="btn-a-withdraw" onclick="selectChoice('A', 'W')">
+              <span class="btn-icon">🔴</span>
+              <span class="btn-label">Withdraw</span>
+              <span class="btn-desc">Take your money</span>
+            </button>
+          </div>
+          <div class="choice-indicator" id="choice-a">
+            <span class="choice-text">No choice yet</span>
+          </div>
+        </div>
+
+        <!-- Versus Divider -->
+        <div class="versus-divider">
+          <span class="vs-text">VS</span>
+        </div>
+
+        <!-- Player B -->
+        <div class="player-panel" id="player-b-panel">
+          <div class="player-header">
+            <span class="player-avatar">🅱️</span>
+            <h3>Player B <span class="player-role">(Depositor 2)</span></h3>
+          </div>
+          <p class="player-instruction">Choose your strategy:</p>
+          <div class="strategy-buttons">
+            <button class="btn btn-stay" id="btn-b-stay" onclick="selectChoice('B', 'S')">
+              <span class="btn-icon">🟢</span>
+              <span class="btn-label">Stay</span>
+              <span class="btn-desc">Trust the bank</span>
+            </button>
+            <button class="btn btn-withdraw" id="btn-b-withdraw" onclick="selectChoice('B', 'W')">
+              <span class="btn-icon">🔴</span>
+              <span class="btn-label">Withdraw</span>
+              <span class="btn-desc">Take your money</span>
+            </button>
+          </div>
+          <div class="choice-indicator" id="choice-b">
+            <span class="choice-text">No choice yet</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-buttons">
+        <button class="btn btn-reveal" id="btn-reveal" onclick="revealResult()" disabled>
+          <span class="btn-icon">🎬</span>
+          <span class="btn-label">Reveal Result</span>
+        </button>
+        <button class="btn btn-reset" id="btn-reset" onclick="resetGame()">
+          <span class="btn-icon">🔄</span>
+          <span class="btn-label">Reset Game</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ── Result Panel (hidden initially) ── -->
+    <section class="result-section glass-card hidden" id="result-section">
+      <h2 class="section-title" id="result-title">📋 Round Result</h2>
+
+      <div class="result-grid">
+        <div class="result-card result-choices">
+          <h4>🎯 Choices</h4>
+          <div class="choices-display">
+            <div class="choice-box">
+              <span class="choice-player">Player A</span>
+              <span class="choice-value" id="res-choice-a">—</span>
+            </div>
+            <div class="choice-box">
+              <span class="choice-player">Player B</span>
+              <span class="choice-value" id="res-choice-b">—</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-card result-payoffs">
+          <h4>💰 Payoffs</h4>
+          <div class="payoffs-display">
+            <div class="payoff-box payoff-box-a">
+              <span class="payoff-player">Player A</span>
+              <span class="payoff-value" id="res-payoff-a">—</span>
+            </div>
+            <div class="payoff-box payoff-box-b">
+              <span class="payoff-player">Player B</span>
+              <span class="payoff-value" id="res-payoff-b">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nash Equilibrium Badge -->
+      <div class="nash-result" id="nash-result">
+        <span class="nash-result-text" id="nash-result-text">—</span>
+      </div>
+
+      <!-- Outcome Message -->
+      <div class="outcome-message" id="outcome-message">
+        <p id="outcome-text">—</p>
+      </div>
+
+      <!-- Highlighted Matrix Cell -->
+      <div class="highlighted-cell-info" id="highlighted-cell-info">
+        <p>The corresponding cell in the payoff matrix above has been highlighted.</p>
+      </div>
+    </section>
+
+    <!-- ── History Section ── -->
+    <section class="history-section glass-card hidden" id="history-section">
+      <h2 class="section-title">📜 Game History</h2>
+      <div class="history-table-wrapper">
+        <table class="history-table" id="history-table">
+          <thead>
+            <tr>
+              <th>Round</th>
+              <th>Player A</th>
+              <th>Player B</th>
+              <th>Payoff A</th>
+              <th>Payoff B</th>
+              <th>Nash?</th>
+            </tr>
+          </thead>
+          <tbody id="history-body">
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── Footer ── -->
+  <footer class="app-footer">
+    <p>Bank Run Simulator &middot; Game Theory Project &middot; B.Tech Semester 6</p>
+    <p class="footer-sub">Based on the Diamond–Dybvig Model (1983) &middot; Built with Flask + Vanilla JS</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="/static/script.js"></script>
+</body>
+</html>
